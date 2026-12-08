@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docrestore"
+version = "1.0.0"
+description = "Restore degraded document images with a U-Net autoencoder and a pix2pix GAN"
+readme = "README.md"
+authors = [{ name = "Aditya Waghmare" }]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+urls = { Repository = "https://github.com/Aditya692005/DocRestore" }
+# Core: everything needed to restore and evaluate with ONNX models (no TensorFlow).
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "scikit-image>=0.21",
+    "pandas>=2.0",
+    "tabulate>=0.9",
+    "pyyaml>=6.0",
+    "pytesseract>=0.3.10",
+    "Levenshtein>=0.25",
+    "onnxruntime>=1.17",
+    "pymupdf>=1.24",
+    "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+train = ["tensorflow>=2.16", "nltk>=3.8", "pillow>=10.0", "matplotlib>=3.7", "tf2onnx>=1.16", "onnx>=1.15"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+docrestore = "docrestore.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

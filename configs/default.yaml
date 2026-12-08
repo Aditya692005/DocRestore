@@ -1,0 +1,30 @@
+# Default experiment: reproduces the original results (U-Net AE + pix2pix GAN).
+workdir: runs/default
+
+data:
+  page_w: 768
+  page_h: 1024
+  num_pages: 500
+  n_train: 400
+  n_val: 50          # remaining 50 pages = test set
+  versions: 2
+  blank_keep: 0.1
+  font_min: 18
+  font_max: 26
+  seed: 42
+
+ae:
+  base_filters: 32
+  epochs: 30
+  batch: 32
+  lr: 0.001
+  mixed_precision: true
+
+gan:
+  epochs: 15
+  steps_per_epoch: 600
+  l1_weight: 100.0
+  g_lr: 0.0001
+  d_lr: 0.0002
+  d_warmup_steps: 0
+  batch: 32

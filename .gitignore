@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Data, training runs and model files (models are hosted on the Hugging Face Hub)
+datasets/
+runs/
+results/restored/
+*.keras
+*.h5
+*.onnx
+
+# The original course notebook (superseded by notebooks/train_colab.ipynb)
+DL_Mini_Project_Complete*.ipynb
+
+# Local env
+.env
+.claude/
+
+# Downloaded model archive (the models are hosted on the Hugging Face Hub)
+*.zip

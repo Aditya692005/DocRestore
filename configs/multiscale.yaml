@@ -1,0 +1,10 @@
+# Robustness experiment: train on a much wider range of text sizes (10-40 px) so the
+# model works on real scans without manual resizing.
+workdir: runs/multiscale
+
+data:
+  num_pages: 700
+  n_train: 600
+  n_val: 50
+  font_min: 10
+  font_max: 40

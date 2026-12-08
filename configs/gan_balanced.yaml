@@ -1,0 +1,18 @@
+# GAN experiment: in the default run the discriminator loss stayed at ~0.69 (= ln 2),
+# i.e. the discriminator never learned to separate real from restored pages, and the
+# adversarial term had no effect next to the 100x L1 term.
+# Here the L1 weight is lowered and the discriminator gets a head start.
+workdir: runs/gan_balanced
+
+data:
+  font_min: 18
+  font_max: 26
+
+gan:
+  epochs: 15
+  steps_per_epoch: 600
+  l1_weight: 20.0
+  g_lr: 0.0001
+  d_lr: 0.0002
+  d_warmup_steps: 500
+  batch: 32

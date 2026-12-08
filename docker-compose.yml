@@ -1,0 +1,9 @@
+services:
+  docrestore:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      MAX_UPLOAD_MB: "15"
+      MAX_PDF_PAGES: "10"
+    restart: unless-stopped

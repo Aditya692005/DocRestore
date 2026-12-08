@@ -1,0 +1,13 @@
+.venv
+.git
+**/__pycache__
+**/node_modules
+frontend/dist
+datasets
+runs
+results
+notebooks
+tests
+*.keras
+*.h5
+*.ipynb
